@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo MediaDevices API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="janela">
+    <div class="barra-titulo">
+      <span class="barra-nome">💿 mediadevices.exe</span>
+      <span class="barra-botoes" aria-hidden="true"><i>_</i><i>□</i><i>x</i></span>
+    </div>
+
+    <div class="conteudo">
+      <h1>✨ Demo da MediaDevices API ✨</h1>
+      <p class="sub">Clique em um botão. O navegador vai pedir sua permissão antes de ligar qualquer coisa 🦋</p>
+
+      <section class="palco">
+        <video id="video" autoplay playsinline muted></video>
+        <div id="vazio" class="vazio">Nenhuma câmera ligada</div>
+      </section>
+
+      <div id="status" class="status" role="status">Aguardando você ligar a câmera ou o microfone.</div>
+
+      <section class="botoes">
+        <button id="btnCamera">📸 Ligar câmera e microfone</button>
+        <button id="btnMicrofone">🎤 Ligar só o microfone</button>
+        <button id="btnFoto" disabled>🌸 Tirar foto</button>
+        <button id="btnDesligar" class="secundario" disabled>Desligar tudo</button>
+      </section>
+
+      <section class="bloco">
+        <label for="listaCameras">Câmera em uso</label>
+        <select id="listaCameras" disabled>
+          <option>Ligue a câmera para listar</option>
+        </select>
+
+        <label for="nivel">Nível do microfone</label>
+        <meter id="nivel" min="0" max="100" value="0"></meter>
+      </section>
+
+      <section class="bloco">
+        <h2>💖 Dispositivos encontrados</h2>
+        <p class="dica">Os nomes só aparecem depois que você permite o acesso.</p>
+        <ul id="dispositivos"><li>Nenhuma consulta feita ainda.</li></ul>
+      </section>
+
+      <section class="bloco" id="blocoFoto" hidden>
+        <h2>🌸 Foto capturada</h2>
+        <canvas id="canvas"></canvas>
+        <a id="baixarFoto" download="foto.png">Baixar foto</a>
+      </section>
+
+      <section class="bloco">
+        <h2>🦋 Registro de eventos</h2>
+        <ol id="registro" class="registro"></ol>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
